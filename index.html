@@ -29,7 +29,7 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balan
 .btn:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .card{background:var(--sheet);border:1.5px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px)}
 .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-bottom:10px;flex-wrap:wrap}
-.tag{color:var(--pink);font-weight:500}
+.tag{color:var(--pink);font-weight:500}.src{font-weight:500}.src.s{color:var(--ok)}
 .q{font-size:clamp(18px,2.4vw,21px);line-height:1.5;margin:0 0 18px;font-weight:500}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:48px;transition:border-color .15s,background .15s}
@@ -56,27 +56,28 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balan
 <body>
 <main class="band">
   <h1>Exam / Assess / Plan — Final Q-bank</h1>
-  <p class="sub">รวมข้อสอบจากโพยรุ่นพี่ (DentCU77–83) จัดตามอาจารย์/หัวข้อ เลือกตอบแล้วดูเฉลยได้ทันที</p>
+  <p class="sub">ข้อสอบเก่าจากโพยรุ่นพี่ (DentCU77–83) + ข้อฝึกจากสไลด์ปี 2569 ทุกหัวข้อ เฉลยตรวจกับสไลด์แล้ว เลือกตอบแล้วดูเฉลยได้ทันที</p>
   <div class="chips" id="chips"></div>
   <div class="row">
     <button class="btn" id="shuffle" aria-pressed="false">สุ่มลำดับ: ปิด</button>
+    <button class="btn" id="srcBtn">แหล่ง: ทุกแหล่ง</button>
     <button class="btn" id="wrongOnly">ทบทวนข้อที่ผิด</button>
     <button class="btn" id="reset">เริ่มใหม่</button>
   </div>
   <div class="bar" aria-hidden="true"><i id="prog"></i></div>
   <section class="card" id="card" aria-live="polite"></section>
-  <p class="note">เฉลยตรวจกับสไลด์และเนื้อหามาตรฐานแล้ว ข้อที่มี ⚠ คือข้อที่โพยเดิมไม่ชัดหรือรุ่นพี่ไม่แน่ใจ ควรเช็กกับชีทอีกครั้ง ข้อสอบจริงอาจสลับช้อยหรือเปลี่ยนเลข</p>
+  <p class="note">“ข้อสอบเก่า” = จากโพยรุ่นพี่ (เรียบเรียงช้อยใหม่) · “ฝึกจากสไลด์” = เขียนจากสไลด์ใน Drive · เฉลยทุกข้อตรวจกับสไลด์ปีนี้แล้ว ข้อที่มี ⚠ คือข้อที่โพยเดิมไม่ชัดหรือรุ่นพี่ไม่แน่ใจ ควรเช็กกับชีทอีกครั้ง ข้อสอบจริงอาจสลับช้อยหรือเปลี่ยนเลข</p>
 </main>
 <div class="score">ถูก <b id="sOk">0</b> · ผิด <b id="sBad">0</b> · ทำแล้ว <b id="sDone">0</b>/<b id="sAll">0</b></div>
 
 <script>
 {
-const T={lab:"Lab medicine · อ.ธิติพงษ์",o1:"Oral exam I · อ.ภาสวัชร์",o2:"Oral exam II · อ.พรพรรณ",teeth:"Teeth & TMD · อ.ชาญวิทย์",img:"Imaging · อ.ชาญวิทย์",perio:"Periodontium · อ.กนกพร",histo:"Histo & Cyto · อ.กนกพร",dx:"Diagnosis & Record",tx:"Treatment plan"};
+const T={lab:"Lab medicine · อ.ธิติพงษ์",o1:"Oral exam I · อ.ภาสวัชร์",o2:"Oral exam II · อ.พรพรรณ",teeth:"Teeth & TMD · อ.ชาญวิทย์",img:"Imaging · อ.ชาญวิทย์",perio:"Periodontium · อ.กนกพร",histo:"Histo & Cyto · อ.กนกพร",dx:"Diagnosis & Record",tx:"Treatment plan",micro:"Micro & sampling",oper:"Tooth dx & ICDAS",prosth:"Prosth records"};
 const TF=["ถูก","ผิด"];
 const Q=[
 // ---------- LAB ----------
 ["lab","สารกันเลือดแข็งในหลอดสำหรับส่งตรวจ CBC คือข้อใด",["NaF","Citrate","Heparin","EDTA","Calcium"],3,"CBC ใช้ EDTA (หลอดฝาม่วง) เพราะคงรูปร่างเซลล์ได้ดี; citrate = coagulation (ฝาฟ้า), NaF = glucose (ฝาเทา)"],
-["lab","ถ้าจะส่งตรวจ serum creatinine ควรใช้หลอดสีใด",["เทา","ฟ้า","เขียว","ม่วง","ส้ม"],2,"Clinical chemistry (creatinine, LFT) ใช้หลอด heparin ฝาเขียว หรือ clot/gel (ส้ม/เหลือง) ก็ได้ ในช้อยที่โพยจำมา เฉลยที่รุ่นพี่วงไว้คือเขียว",1],
+["lab","ถ้าจะส่งตรวจ serum creatinine ควรใช้หลอดสีใด",["เทา","ฟ้า","เขียว","ม่วง","ส้ม"],2,"สไลด์ อ.ธิติพงษ์: แดง = serum (serology, chemistry), เขียว = heparin → blood chemistry; เทา = NaF (glucose), ม่วง = EDTA (CBC), ฟ้า = citrate (coagulogram)"],
 ["lab","ค่า INR / Prothrombin time ใช้ประเมิน coagulation factor ใด",["VII","VIII","IX","XI","XII"],0,"PT/INR = extrinsic pathway → factor VII; aPTT = intrinsic → VIII, IX, XI, XII"],
 ["lab","การตรวจใดใช้ประเมิน factor VIII (ตอบชื่อเต็ม)",["Prothrombin time","Activated partial thromboplastin time","Thrombin time","International normalized ratio"],1,"aPTT = Activated partial thromboplastin time ตรวจ VIII, IX, XI, XII — ข้อนี้มักให้เขียน/เลือกชื่อเต็ม ระวังสะกด"],
 ["lab","การตรวจข้อใดช่วยยืนยันว่า ALP ที่สูงมาจากตับ (แยก isozyme)",["SGOT","SGPT","GGT","Direct bilirubin","Indirect bilirubin"],2,"ALP มาจากหลายที่ (กระดูก ตับ รก ลำไส้) ถ้า GGT (gamma-glutamyl transpeptidase) สูงร่วมด้วย → น่าจะมาจากตับ/ท่อน้ำดีจริง"],
@@ -95,8 +96,7 @@ const Q=[
 ["lab","ภาวะที่เม็ดเลือดแดงมี “รูปร่าง” แตกต่างกันมาก เรียกว่า",["Anisocytosis","Poikilocytosis","Spherocytosis","Microcytosis"],1,"Poikilocytosis = shape variation; Anisocytosis = size variation"],
 ["lab","ค่าใดบ่งบอก “ขนาด” ของเม็ดเลือดแดง (ชื่อเต็ม)",["Blood cell count","Mean corpuscular volume","RBC distribution width","Mean corpuscular hemoglobin","MCHC"],1,"MCV = ขนาดเฉลี่ย; MCH/MCHC = ปริมาณ/ความเข้มของ Hb; RDW = ความหลากหลายของขนาด"],
 ["lab","ผู้ป่วย megaloblastic anemia ตรวจเลือดจะพบสิ่งใด",["Hypersegmented neutrophils","Myeloblast","Target cells","Spherocytes"],0,"B12/folate deficiency → macro-ovalocytes + hypersegmented neutrophils (≥6 lobes)"],
-["lab","ภาวะใดทำให้เกิด eosinophilia ได้ชัดที่สุด",["Tuberculosis","Chronic lymphoid leukemia","Ancylostoma duodenale (hookworm) infection","SARS-CoV-2 rhinitis"],2,"Eosinophilia: Allergy, Helminths (พยาธิ เช่น hookworm/Necator), drugs — TB/CLL ไม่ใช่สาเหตุหลัก"],
-["lab","ข้อใดเป็นสาเหตุของ eosinophilia น้อยที่สุด",["Aspergillus","Medication","Allergic rhinitis","Helminth","Chronic lymphoid leukemia"],4,"CLL → lymphocytosis; อีก 4 ข้อเป็นสาเหตุคลาสสิกของ eosinophilia"],
+["lab","ภาวะใดทำให้เกิด eosinophilia ได้ชัดที่สุด",["Tuberculosis","Chronic lymphoid leukemia","Ancylostoma duodenale (hookworm) infection","SARS-CoV-2 rhinitis"],2,"สไลด์: eosinophilia (AEC > 500) เกิดจาก allergic disease, helminths, special fungus, leukemia, medication — hookworm เป็นคำตอบคลาสสิก แต่ “allergic” ก็เข้าเกณฑ์ ระวังโจทย์ถามแบบ “ที่ชัดที่สุด”",1],
 // ---------- ORAL EXAM I ----------
 ["o1","ข้อใดสัมพันธ์น้อยที่สุดกับรอยเลือดออก (petechiae) บริเวณ soft palate",["Infectious mononucleosis","Herpangina","Immune thrombocytopenia","Fellatio","Vomiting"],1,"Herpangina ให้ vesicle/ulcer ที่ soft palate มากกว่า petechiae; อีก 4 ข้อทำให้เกิด palatal petechiae (โพยรุ่นพี่ตอบข้อนี้)",1],
 ["o1","ข้อใดเกี่ยวข้องน้อยที่สุดกับรอยโรคจาก trauma/irritation",["Recurrent intraoral HSV","Mucous extravasation phenomenon","Exfoliative cheilitis","White sponge nevus","Epulis fissuratum"],3,"White sponge nevus เป็น genetic (keratin 4/13 mutation) ไม่เกี่ยวกับ trauma; recurrent HSV ถูก trigger ด้วย trauma ได้",1],
@@ -164,7 +164,7 @@ const Q=[
 ["perio","ข้อใดผิดเกี่ยวกับการตรวจร่องปริทันต์",["เหงือกสุขภาพดี PD ไม่เกิน 3 mm","การวัดร่องปริทันต์วัดจาก CEJ ถึงก้น sulcus","วัดจากขอบเหงือกถึงก้น sulcus"],1,"PD วัดจาก gingival margin; CEJ ถึงก้น pocket = CAL"],
 ["perio","ข้อใดเป็นไปไม่ได้",["PD = 0","RE = −3","CAL = 0","PD = 1"],0,"มี sulcus เสมอ PD ไม่มีทางเป็น 0"],
 ["perio","ข้อใดเป็น pseudopocket (PD, RE)",["PD 3, RE −3","PD 5, RE −1","PD 3, RE 2","PD 5, RE 1","PD 4, RE −4"],4,"CAL = PD + RE → PD 4, RE −4: CAL = 0 แต่ PD > 3 = pseudopocket (gingival enlargement ไม่มี attachment loss)"],
-["perio","ข้อใดผิดเกี่ยวกับ PSR",["ตรวจทั้งปากแต่บันทึกแค่ 6 ซี่ที่แย่ที่สุด","เป็นการตรวจเบื้องต้นเพื่อตัดสินใจการรักษา/ส่งต่อ","เหงือกอักเสบ + หินน้ำลาย = Code 2","PD ≥ 5.5 mm = Code 4","Code * ใช้บันทึก furcation, mobility"],0,"PSR บันทึกค่าที่แย่ที่สุด “ของแต่ละ sextant” (6 ช่อง) ไม่ใช่ 6 ซี่ใดก็ได้"],
+["perio","ข้อใดผิดเกี่ยวกับ PSR",["ตรวจทั้งปากแต่บันทึกแค่ 6 ซี่ที่แย่ที่สุด","เป็นการตรวจเบื้องต้นเพื่อตัดสินใจการรักษา/ส่งต่อ","เหงือกอักเสบ + หินน้ำลาย = Code 2","PD ≥ 6 mm = Code 4","Code * ใช้บันทึก furcation, mobility"],0,"PSR บันทึกค่าที่แย่ที่สุด “ของแต่ละ sextant” (6 ช่อง) ไม่ใช่ 6 ซี่ใดก็ได้ (สไลด์: Code 3 = PD 4–5, Code 4 = PD ≥ 6 mm)"],
 ["perio","ข้อใดผิดเกี่ยวกับ furcation involvement",["ใช้ Nabers probe","ฟันล่างตรวจด้าน B และ Li","ฟันบนตรวจด้าน buccal และ palatal","Bone ต้องละลายถึง furcation ก่อน","Class แบ่งตาม horizontal bone loss"],2,"Maxillary molar: buccal, mesial (เข้าจาก palatal), distal (เข้าจาก palatal) — ไม่มี palatal furcation"],
 ["perio","เกณฑ์ furcation ของ Hamp ข้อใดผิด",["Mesial loss 1 mm: degree I","Mesial loss 2 mm: degree I","Distal loss 4 mm: degree III","Through-and-through: degree III"],2,"Hamp: I < 3 mm, II > 3 mm ไม่ทะลุ, III ทะลุ → 4 mm = degree II"],
 ["perio","ข้อใดถูกเกี่ยวกับ tooth mobility",["ใช้นิ้ว 2 นิ้วโยก","ถ้าเคลื่อนในแนว vertical ได้ = grade III","ต้องมี vertical bone loss"],1,"Miller: ใช้ด้ามเครื่องมือทู่ 2 อันโยก B-L; depressible (vertical) = grade III"],
@@ -223,29 +223,158 @@ const Q=[
 ["tx","ฟันผุลึกเกือบทะลุโพรงประสาท ให้วัสดุอุดชั่วคราวก่อน จัดเป็น",["Management of priority problem (Phase I)","Phase II caries control","Phase III operative","Phase IV re-evaluation"],0,"Temporary restoration ในฟันผุใกล้โพรงประสาท = management of priority problem"],
 ["tx","Re-examination ประเมินผล endo/perio ก่อนเข้าสู่ recall อยู่ใน phase ใด",["Phase II","Phase III","Phase IV","Phase V"],2,"Phase IV re-evaluation: re-examination + additional therapy"]
 ];
+const SELF=["Myalgia ที่ปวดกระจาย","Disc displacement without reduction with limited opening","Trauma from occlusion ที่เกิดจาก periodontium","การอุดฟัน (operative)","การรักษาคลองรากฟันและขูดหินปูน","ฟันผุลึกเกือบทะลุโพรงประสาท ให้วัสดุ","Re-examination ประเมินผล"];
+Q.forEach(q=>{q[6]=SELF.some(p=>q[1].startsWith(p))?"s":"p"});
+const NQ=[
+// ---- LAB (slides อ.ธิติพงษ์) ----
+["lab","ภาวะดีซ่าน (jaundice) ตรวจพบได้ทางคลินิกเมื่อ plasma bilirubin มากกว่าเท่าใด",["1.3 mg/dL","2.5 mg/dL","5 mg/dL","10 mg/dL"],1,"สไลด์: clinically detectable jaundice เมื่อ bilirubin > 2.5 mg/dL (total bilirubin ปกติ 0.3–1.3)"],
+["lab","ค่าใดสะท้อน synthetic function ของตับ",["ALT","AST","Serum albumin","GGT"],2,"Albumin/globulin = synthetic function; cirrhosis → reversed A/G ratio"],
+["lab","นิยามของ eosinophilia คือข้อใด",["Absolute eosinophil count > 500 cells/mm³","%eosinophil > 2%","AEC > 200 cells/mm³","AEC > 1500 cells/mm³"],0,"สไลด์: eosinophil ปกติ 0–450 cells/mm³; eosinophilia = AEC > 500"],
+["lab","ส่งตรวจ HbA1c ใช้หลอดสีใด",["แดง","เขียว","เทา","ม่วง","ฟ้า"],3,"ม่วง (EDTA): CBC, HbA1c, HIV viral load"],
+["lab","ส่งตรวจ glucose ใช้หลอดสีใด",["แดง","เขียว","เทา","ม่วง","ฟ้า"],2,"เทา (sodium fluoride) ยับยั้ง glycolysis: glucose, lactate"],
+["lab","ส่งตรวจ ESR ใช้หลอดสีใด",["ดำ","เขียว","เทา","ม่วง"],0,"ดำ = sodium citrate สำหรับ ESR; ฟ้า = citrate สำหรับ coagulogram"],
+["lab","การตรวจใดใช้ capillary blood ได้",["Capillary glucose","Serum creatinine","ALT","PT/INR"],0,"สไลด์: capillary blood → capillary glucose, hematocrit, peripheral blood smear"],
+["lab","Leukocytosis คือ WBC count มากกว่าเท่าใด",["9,060 cells/mm³","11,000 cells/mm³","15,000 cells/mm³","20,000 cells/mm³"],1,"WBC ปกติ 3,540–9,060; leukocytosis > 11,000 (infection, leukemia, leukemoid reaction)"],
+["lab","Thrombocytopenia คือ platelet count ต่ำกว่าเท่าใด",["100,000/mm³","150,000/mm³","165,000/mm³","50,000/mm³"],1,"Thrombocytopenia < 150,000; thrombocytosis > 450,000"],
+["lab","ข้อใดไม่ใช่สาเหตุของ isolated ALP สูง",["Bone disease","Pregnancy","เด็กกำลังเจริญเติบโต","Liver metastasis","Hemolytic anemia"],4,"Isolated ALP: alcoholic liver dz, liver metastasis/SOL, infiltrative liver dz, bone dz, physiologic (pregnancy, growth); hemolysis → indirect bilirubin สูง"],
+["lab","MCV คำนวณจากสูตรใด",["(Hct / RBC) × 10","(Hb / RBC) × 10","(Hb / Hct) × 100","(Hct / Hb) × 10"],0,"MCV = Hct/RBC×10; MCH = Hb/RBC×10; MCHC = Hb/Hct×100"],
+["lab","Reversed albumin/globulin ratio พบในภาวะใด",["Cirrhosis","Acute hepatitis A","Cholestasis","Gilbert syndrome"],0,"ตับสร้าง albumin ลดลง → A/G < 1"],
+// ---- MICRO & SAMPLING ----
+["micro","ต้องการส่งเลือดเพาะเชื้อไวรัสหรือ Mycobacterium ควรใช้ anticoagulant ใด",["Heparin","EDTA","Citrate","Oxalate"],0,"สไลด์ sample collection: heparin → osmotic fragility, Hct, viral/Mycobacterium culture"],
+["micro","Anticoagulant สำหรับ blood culture คือ",["Sodium polyanethol sulfonate (SPS)","EDTA","Acid citrate dextrose","Oxalate"],0,"SPS ใช้ใน blood culture; ACD ใช้ใน blood bank; citrate 3.8% ใช้ coagulation factor/ESR"],
+["micro","สารใดเก็บรักษาขนาดและรูปร่างเซลล์เม็ดเลือดได้ดีที่สุด",["EDTA","Heparin","Oxalate","SPS"],0,"EDTA → preserve cell size & morphology (CBC)"],
+["micro","Fixative สำหรับชิ้นเนื้อที่จะทำ direct immunofluorescence",["Michel’s solution","10% formalin","3% glutaraldehyde","95% alcohol"],0,"10% formalin = routine H&E; glutaraldehyde = EM; 95% alcohol = cytologic smear; liquid nitrogen = FISH"],
+["micro","Fixative สำหรับ electron microscopy",["10% formalin","3% glutaraldehyde","95% alcohol","Michel’s solution"],1,"Glutaraldehyde รักษา ultrastructure"],
+["micro","Specimen ที่จะเพาะเชื้อ anaerobic bacteria ห้ามเก็บในตู้เย็น",TF,0,"สไลด์: anaerobe specimen should never be stored in the fridge (เก็บที่ room/body temp)"],
+["micro","Specimen สำหรับตรวจจุลชีพ ควรส่งถึงแล็บภายในเวลาเท่าใด",["ทันทีภายใน 30 นาที อย่างช้าไม่เกิน 2 ชั่วโมง","ภายใน 6 ชั่วโมง","ภายใน 24 ชั่วโมง","ภายใน 48 ชั่วโมง"],0,"Ideally process within 30 min; unpreserved specimen > 2 h = unacceptable"],
+["micro","Transport medium ใดเหมาะกับ gram-negative และ anaerobic bacteria",["Cary-Blair","Amies with charcoal","Stuart","Nutrient broth"],0,"Amies + charcoal ดูดซับ fatty acid สำหรับ fastidious เช่น Neisseria; Stuart = classic"],
+["micro","ในการตรวจหาเชื้อก่อโรค วิธีใดให้ definite identification",["Staining","Colony morphology","Hemolysis test","Assimilation test","Motility test"],3,"Presumptive ID = colony morphology, hemolysis, staining, motility; definitive = biochemical tests (fermentation, assimilation)"],
+["micro","อยากตรวจผู้ที่สงสัยติดเชื้อที่กำลังระบาด ต้องการผลเร็ว แม่นยำ ทำนอกแล็บใหญ่ได้",["16S rRNA sequencing","Metagenomic","Biochemical test","RPA (isothermal amplification)","ELISA"],3,"RPA/LAMP เป็น isothermal amplification ไม่ต้องใช้ thermocycler เร็วและจำเพาะ; sequencing ช้า, biochemical ต้องเพาะเชื้อ",1],
+["micro","นิสิตออกพื้นที่โรคระบาด ต้องการแยกเชื้อก่อโรคกับไม่ก่อโรคอย่างง่าย ใช้อะไร",["Blood agar (ดู hemolysis)","Nutrient agar","Chromogenic agar","Gram stain"],0,"Beta hemolysis = pathogenic; alpha = viridans; gamma = non-pathogenic"],
+["micro","Alpha hemolysis บน blood agar พบในเชื้อกลุ่มใด",["Viridans streptococci","Pathogenic bacteria","Non-pathogenic bacteria","Candida"],0,"Alpha = partial hemolysis (สีเขียว) → viridans group"],
+["micro","Catalase test ให้ผลบวกในเชื้อใด",["Staphylococci","Streptococci","Lactobacilli","Candida albicans"],0,"Staph catalase (+) สร้างฟองก๊าซ O₂; Strep catalase (−)"],
+["micro","Germ tube test ใช้ identify เชื้อใด",["Candida albicans / C. dubliniensis","Cryptococcus neoformans","Streptococcus mutans","Treponema pallidum"],0,"Germ tube และ chlamydospore formation แยก C. albicans/C. dubliniensis จาก Candida spp. อื่น"],
+["micro","ต้องการดู capsule ของ Cryptococcus neoformans ใช้วิธีใด",["India ink","KOH","Dark field","Acid-fast stain"],0,"KOH = mycelium; dark field = spirochetes (T. pallidum); India ink = capsule"],
+["micro","16S rRNA gene sequencing ได้ % similarity ต่ำกว่าเท่าใดถือเป็น species ใหม่",["< 97%","< 99%","< 90%","< 80%"],0,"≥ 99% ~ same species; < 97% = new species"],
+["micro","Gold standard ในการวินิจฉัย COVID-19",["RT-qPCR ของ viral RNA","Rapid antigen test","ELISA antibody","Viral culture"],0,"RT-qPCR จาก nasopharyngeal swab"],
+["micro","Mitis salivarius agar (tellurite, crystal violet) เป็น media ประเภทใดสำหรับเชื้อใด",["Selective media สำหรับ streptococci","Enriched media สำหรับ fastidious","Transport media","Differential media สำหรับ staphylococci"],0,"Tellurite + crystal violet ยับยั้ง gram-negative และ gram-positive ส่วนใหญ่ ยกเว้น strep; sucrose + trypan blue ทำหน้าที่ differential"],
+["micro","Antimicrobial susceptibility test แบบ diffusion ที่ให้ค่า MIC ได้",["E-test","Disc diffusion","Well diffusion","Broth culture"],0,"Disc/well diffusion = semi-quantitative ไม่ได้ MIC; E-test ให้ MIC"],
+// ---- HISTO / CYTO ----
+["histo","ข้อบ่งชี้ biopsy: รอยโรคคงอยู่โดยไม่ทราบสาเหตุนานเกินเท่าใด",["1 สัปดาห์","2 สัปดาห์","1 เดือน","3 เดือน"],1,"> 2 weeks no apparent cause หรือ inflammatory lesion ไม่ตอบสนองต่อการรักษาเฉพาะที่หลัง 2 สัปดาห์"],
+["histo","ข้อใดไม่ใช่ข้อบ่งชี้ของ incisional biopsy",["ขนาด > 1 cm","สงสัยมะเร็ง","ตำแหน่งอันตราย","รอยโรคเล็ก < 1 cm คาดว่า benign"],3,"< 1 cm และ expected benign → excisional (เป็น definitive treatment ด้วย)"],
+["histo","Excisional biopsy ควรตัดเผื่อเนื้อเยื่อปกติรอบรอยโรคเท่าใด",["0.5 mm","2–3 mm","5 mm","1 cm"],1,"Excise entire lesion with 2–3 mm normal tissue"],
+["histo","ข้อใดถูกเกี่ยวกับ 10% neutral-buffered formalin",["ใช้ปริมาตรอย่างน้อย 10 เท่าของชิ้นเนื้อ และซึมผ่านเนื้อเยื่อ ~1 mm/ชม.","ใช้ปริมาตรเท่ากับชิ้นเนื้อ","ใช้สำหรับ DIF","ใช้สำหรับ frozen section"],0,"Frozen section ใช้ fresh tissue; DIF ใช้ Michel’s solution"],
+["histo","สงสัย pemphigus/pemphigoid ควร biopsy อย่างไร",["Incisional บริเวณปกติใกล้ bullae (perilesional) เก็บ fresh/Michel’s สำหรับ DIF","Excisional ตรงกลาง bulla","Exfoliative cytology อย่างเดียว","FNA"],0,"เนื้อเยื่อใน bulla หลุดลอก → เลือก perilesional"],
+["histo","Direct IF ของ pemphigus vulgaris พบลักษณะใด",["Intercellular IgG/C3 ใน stratum spinosum","Linear IgG/C3 ที่ basement membrane zone","Granular IgA ที่ dermal papillae","Shaggy fibrinogen ที่ BMZ"],0,"Pemphigus = intraepithelial (desmoglein 1, 3); MMP = subepithelial, linear BMZ (BP180, laminin 5)"],
+["histo","Special stain ใดย้อม mucin",["Mucicarmine","PAS","GMS","Reticulin"],0,"PAS: glycogen, fungi, BM; GMS: fungi; mucicarmine: mucin (ชมพู/แดง)"],
+["histo","IHC ย้อม SOX-10 ติด เข้าได้กับข้อใด",["Schwannoma","Squamous cell carcinoma","Leiomyoma","Lymphoma"],0,"SOX-10, S-100 = neural & melanocytic marker"],
+["histo","Marker ของ endothelium คือ",["CD31, CD34, ERG","Cytokeratin","Desmin","CD20"],0,"Desmin/SMA/myogenin = muscle; CD20 = B-cell; cytokeratin = epithelium"],
+["histo","Exfoliative cytology ของ pemphigus vulgaris พบเซลล์ใด",["Acantholytic (Tzanck) cells","Ballooning cells","Hypersegmented neutrophils","Koilocytes"],0,"Herpes simplex/zoster → ballooning cells with hypertrophic/multinucleated nuclei"],
+["histo","Papanicolaou classification Class V หมายถึง",["Positive cancer cells ชัดเจน","Atypia เล็กน้อย","Intermediate/precancerous","Normal"],0,"I normal, II atypical, III intermediate, IV suggestive of cancer, V positive"],
+["histo","ข้อใดถูกเกี่ยวกับ exfoliative cytology ในช่องปาก",["Sensitivity สูง specificity ปานกลาง","Specificity สูง sensitivity ต่ำ","ใช้แทน biopsy ได้เสมอ","ใช้วินิจฉัย candidiasis ไม่ได้"],0,"CC: sensitivity 98%, specificity 65%; แนะนำมากกว่า fungal culture สำหรับ initial dx ของ candidosis"],
+["histo","ข้อดีเด่นของ liquid-based cytology (LBC)",["ลดการซ้อนทับของเซลล์","ไม่ต้อง fix","ได้ชิ้นเนื้อเต็มชั้น","ไม่ต้องย้อมสี"],0,"LBC แก้จุดอ่อนของ conventional smear"],
+["histo","ลำดับ tissue processing ที่ถูกต้อง",["Dehydration (alcohol) → clearing (xylene) → infiltration (paraffin)","Clearing → dehydration → infiltration","Infiltration → dehydration → clearing","Dehydration → infiltration → clearing"],0,"แล้วจึง embedding → microtome sectioning → staining"],
+["histo","ข้อใดเป็นข้อบ่งชี้ของ oral cytologic smear",["รอยโรคกว้างมากจน incisional biopsy ไม่พอ","ก้อนใต้ผิวหนังลึก","ฟันผุ","รอยโรคกระดูก"],0,"รวมถึงผู้ป่วยร่างกายไม่พร้อม biopsy, follow-up, pemphigus/pemphigoid, candida/viral"],
+// ---- IMAGING (2026 slides) ----
+["img","ข้อใดถูกเกี่ยวกับ CBCT เทียบกับ MDCT",["Resolution สูงกว่า dose ต่ำกว่า metal artifact น้อยกว่า","Contrast สูงกว่า dose สูงกว่า","ดู soft tissue ได้ดีกว่า","มี Hounsfield unit ที่แม่นยำกว่า"],0,"MDCT: higher contrast, lower resolution, more metal artifact, higher dose"],
+["img","ข้อใดไม่ใช่ข้อดีของ ultrasonography",["Real time","Non-invasive","ราคาไม่แพง","ดูโครงสร้างกระดูกลึกได้ดี"],3,"US ดี fluid/cavity, lymph node, salivary gland — คลื่นผ่านกระดูกไม่ได้"],
+["img","Bone scan (nuclear medicine) ใช้สารใด",["Tc-99m MDP","Iodine-131","Gadolinium","Iodinated contrast"],0,"Thyroid scan ใช้ I-123/I-131; gadolinium = MRI contrast"],
+["img","ก่อนให้ iodinated contrast ใน CT ต้องระวังเรื่องใดมากที่สุด",["การทำงานของไต (eGFR) และยา เช่น metformin","Pacemaker","Claustrophobia","Cochlear implant"],0,"เสี่ยง contrast nephropathy/AKI และแพ้; pacemaker/claustrophobia/cochlear = ข้อจำกัดของ MRI"],
+["img","หลักการสั่งภาพรังสีที่ถูกต้อง",["Simple to advance + ALARA","เริ่ม CT ก่อนเสมอ","ถ่าย panoramic ทุกราย","ใช้ภาพที่ dose สูงเพื่อความชัด"],0,"ดู ROI, needed resolution, details of findings แล้วเลือกจาก simple → advanced"],
+// ---- PERIO (slides อ.กนกนัดดา) ----
+["perio","ข้อใดผิดในการใช้ probe วัด PD",["Walking probe ไปรอบซี่","ด้าน proximal วาง probe ที่ line angle","จุฬาฯ ใช้ UNC-15 probe","ตั้ง probe ขนาน long axis มากที่สุด"],1,"Proximal: ให้ probe แนบ contact แล้วเอียงเข้าใต้ contact เล็กน้อย — ไม่ใช่ที่ line angle"],
+["perio","ค่า recession (RE) เป็นค่าลบเมื่อใด",["ขอบเหงือกอยู่ coronal ต่อ CEJ","ขอบเหงือกอยู่ apical ต่อ CEJ","ขอบเหงือกอยู่ระดับ CEJ","มี furcation involvement"],0,"RE ลบ = margin เหนือ CEJ; บวก = เหงือกร่น; 0 = ระดับ CEJ"],
+["perio","PD = 4 mm, RE = −2 mm → CAL เท่าใด",["2 mm","6 mm","4 mm","−2 mm"],0,"CAL = PD + RE = 4 + (−2) = 2 mm (ตัวอย่างในสไลด์)"],
+["perio","ลักษณะใดแสดงว่าไม่มี clinical attachment loss",["ปลาย probe อยู่ที่หรือเหนือ CEJ","PD < 4 mm","ไม่มี BOP","ไม่มีหินปูน"],0,"Loss of CAL = ปลาย probe ลงเลย CEJ; PD อย่างเดียวบอก attachment loss ไม่ได้"],
+["perio","ระดับกระดูกปกติอยู่ใต้ CEJ ประมาณเท่าใด",["1–2 mm","3–4 mm","0 mm","5 mm"],0,"Normal bone level 1–2 mm apical to CEJ; JE อยู่ที่ CEJ"],
+["perio","การวัดความกว้าง keratinized tissue บันทึกอย่างไร",["ด้าน buccal ซี่ละ 1 ตำแหน่ง","ทุกด้าน ซี่ละ 6 ตำแหน่ง","ด้าน lingual ซี่ละ 2 ตำแหน่ง","เฉพาะฟันหน้า"],0,"Visual technique ก่อน; roll technique เมื่อมองไม่เห็น MGJ"],
+["perio","Glickman furcation grade IV คือ",["Grade III + เหงือกร่นจนเห็น furcation ได้ชัด","Incipient ไม่เห็นใน x-ray","Bone loss บางส่วน","Bone loss > 3 mm"],0,"I incipient, II partial, III through-and-through, IV III + visible"],
+["perio","PSR code 3 คือ",["PD 4–5 mm","PD ≥ 6 mm","PD 1–3 mm + calculus","PD 1–3 mm + BOP"],0,"Code 0: ปกติ, 1: BOP, 2: calculus/overhang, 3: PD 4–5, 4: PD ≥ 6"],
+["perio","ข้อใดไม่ใช่เหตุให้ใส่ code * ใน PSR",["Furcation involvement","ฟันโยก","Keratinized gingiva ≤ 2 mm","Bleeding on probing","เหงือกร่น > 3 mm"],3,"BOP อยู่ใน code 1 อยู่แล้ว"],
+["perio","PSR ของจุฬาฯ ต่างจาก PSR ของ ADA อย่างไร",["จุฬาฯ ใช้ UNC-15 ส่วน ADA ใช้ WHO probe","จุฬาฯ บันทึก 6 ซี่","ADA ไม่มี code *","ไม่ต่างกัน"],0,"ดัดแปลงจาก ADA โดยเปลี่ยน probe"],
+["perio","ถ้าพบหินน้ำลายใน sextant ใด code ของ sextant นั้นต่ำสุดเท่าใด",["2","1","0","3"],0,"มี calculus → ไม่ต่ำกว่า code 2; PD 4–5 → code 3 โดยไม่ต้องดู calculus"],
+["perio","PSR code 3, 4 ควรทำอย่างไร",["ตรวจปริทันต์อย่างสมบูรณ์ (complete periodontal chart)","ขูดหินน้ำลายอย่างเดียวพอ","ไม่ต้องทำอะไร","ถอนฟัน"],0,"Code 0–2 ไม่มี pocket ขูดหินปูนมักพอ"],
+["perio","เหงือกสี bluish red บ่งบอกอะไร",["อักเสบเรื้อรังและระยะลุกลามกว่า","เหงือกปกติ","Periodontal abscess เฉียบพลัน","Physiologic pigmentation"],0,"Fiery red → acute เช่น periodontal abscess"],
+["perio","Radiographic sign ของ trauma from occlusion",["Widening PDL space และ vertical/angular bone loss","Horizontal bone loss ทั้งปาก","Periapical radiopacity","Pulp stone"],0,"Clinical: mobility ไม่สอดคล้องกับ support, infrabony pocket, pathologic migration"],
+["perio","Miller tooth mobility grade II คือ",["เคลื่อนด้านข้างได้ถึง 1 mm","< 1 mm เกิน physiologic","> 1 mm หรือกดลงแนวดิ่งได้","ไม่โยก"],0,"I < 1 mm; II ถึง 1 mm; III > 1 mm any direction หรือ vertical"],
+// ---- TOOTH DIAGNOSIS & ICDAS (2026) ----
+["oper","ICDAS 2-digit code: ตัวเลขหลักที่สองบอกอะไร และมีช่วงเท่าใด",["Caries, 0–6","Restoration, 0–9","Caries, 0–9","Restoration, 0–6"],0,"หลักแรก = restoration (0–9); หลักที่สอง = caries (0–6); บันทึก code สูงสุดที่พบ"],
+["oper","ICDAS caries code 4 คือ",["Underlying dark shadow from dentine","Localized enamel breakdown","Distinct cavity with visible dentine < ½ surface","First visual change in enamel หลังเป่าแห้ง"],0,"3 = enamel breakdown; 4 = dark shadow; 5 = cavity < ½; 6 = cavity > ½ surface"],
+["oper","Distinct cavity เห็น dentine กินพื้นที่มากกว่าครึ่ง surface = ICDAS code ใด",["6","5","4","3"],0,"Code 5 = < ½ surface"],
+["oper","หลักการเขียน tooth diagnosis ข้อใดผิด",["วินิจฉัยระดับ surface ไม่ใช่ระดับซี่","เริ่มจากภาวะรุนแรงที่สุดก่อน","Acute มาก่อน chronic","ใช้ “with” เมื่อสัมพันธ์กัน “and” เมื่ออิสระต่อกัน"],0,"Diagnose at the tooth level, not the surface"],
+["oper","ฟันมี caries และ erosion ที่ไม่สัมพันธ์กัน ควรเขียนอย่างไร",["Dental caries and erosion","Dental caries with erosion","Erosion with dental caries","Dental caries/erosion"],0,"“and” = independent findings; “with” = connected/causal เช่น irreversible pulpitis with apical periodontitis"],
+["oper","รหัส ICD-10 สำหรับโรคในช่องปากขึ้นต้นด้วย",["K00–K14","C00–C14","D00–D14","M00–M14"],0,"K02 = dental caries; K02.1 = caries of dentin"],
+["oper","รอยสึกรูปลิ่ม (wedge-shaped) ที่คอฟัน คาดว่าเกิดจากแรงบดเคี้ยวทำให้ฟันงอ คือ",["Abfraction","Abrasion","Erosion","Attrition"],0,"Abrasion = แรงภายนอก/แปรงฟัน (rounded notch); erosion = กรด (smooth, dished); attrition = ฟันกับฟัน (wear facet)"],
+["oper","เครื่องมือใดเหมาะในการตรวจ cracked tooth",["Transillumination / disclosing dye","Caries detector dye","Occlusal indicator wax","Dental floss"],0,"Occlusal indicator wax = erosion/occlusal wear; floss = restoration; articulating paper = restoration/trauma"],
+["oper","Reversible pulpitis ตอบสนองต่อความเย็นอย่างไร",["เสียวชั่วครู่ หายภายในไม่กี่วินาที","ปวดค้างนานหลังเอาสิ่งเร้าออก","ไม่ตอบสนอง","ปวดเองตอนกลางคืน"],0,"Irreversible = lingering; necrosis = no response"],
+["oper","Complete endodontic diagnosis ประกอบด้วย",["Pulpal diagnosis + apical diagnosis","Pulpal diagnosis อย่างเดียว","Caries code + pulpal diagnosis","Apical diagnosis + perio diagnosis"],0,"Pulpal (vitality test, history) + apical (PA, percussion, palpation)"],
+["oper","Symptomatic apical periodontitis มีลักษณะใด",["Positive to percussion, ปวดเวลากัด, vitality อาจ + หรือ −","ไม่มีอาการ มี sinus tract","บวม มีไข้","Radiolucency โดยไม่มีอาการ"],0,"Asymptomatic AP = negative percussion + radiolucency; chronic apical abscess = sinus tract; acute = swelling/fever"],
+// ---- PROSTH RECORDS (2026) ----
+["prosth","Interarch space ปกติของผู้ป่วยไร้ฟันทั้งปากประมาณเท่าใด",["20 mm","2–4 mm","10 mm","40 mm"],0,"สไลด์: interarch space normally ~20 mm (2–4 mm คือ interocclusal rest space)"],
+["prosth","Residual ridge ตาม Atwood แบบใดเป็นที่ต้องการ (favorable) ที่สุด",["Order III: high, well rounded","Order IV: knife-edge","Order V: low, well rounded","Order VI: depressed"],0,"I pre-extraction, II post-extraction, III high well rounded, IV knife-edge, V low, VI depressed"],
+["prosth","Kennedy Class II คือ",["Unilateral distal extension","Bilateral distal extension","Unilateral bounded","Anterior ข้าม midline"],0,"I bilateral DE; II unilateral DE; III bounded; IV anterior crossing midline"],
+["prosth","Incisal display ของฟันหน้าบนขณะริมฝีปากพัก (at rest) ในอุดมคติ",["1–4 mm","0 mm","5–7 mm","8–10 mm"],0,"Smile: 100% incisal show ideal; หญิงเห็นเหงือก 1–2 mm ได้"],
+["prosth","Mental attitude ตาม House แบบใดยอมรับฟันปลอมได้ดีที่สุด",["Philosophical","Exacting","Indifferent","Hysterical"],0,"Hysterical → prognosis ไม่ดี อาจต้อง psychiatric help; indifferent → ให้ความรู้ก่อน"],
+["prosth","Crown-root ratio ที่ยอมรับได้ทั่วไปของฟันหลัก (abutment)",["1:1.5 (ต่ำสุด 1:1)","2:1","1:1 เป็นอุดมคติ","1:3 ขั้นต่ำ"],0,"1:1 เป็น minimal ต้องพิจารณาปัจจัยอื่นร่วม"],
+["prosth","Ante’s law กล่าวว่าอย่างไร",["Root surface area ของฟันหลักต้อง ≥ ของฟันที่หายไป","Crown-root ratio ต้อง ≥ 1:1","Pontic ต้องเท่ากับฟันหลัก","ฟันหลักต้องมีชีวิต"],0,"PDL/pericemental area ของ abutment ≥ missing teeth"],
+["prosth","ฟันรักษาคลองรากที่จะทำครอบ ต้องมี ferrule อย่างน้อยเท่าใด",["2 mm","0.5 mm","4 mm","5 mm"],0,"Suprabony รวม ~5 mm = 2 mm biologic width + 1 mm sulcus + 2 mm ferrule"],
+["prosth","ฟันโยกระดับใดใช้เป็นฟันหลักไม่ได้",["Miller grade 3","Grade 1","Grade 2 ที่ทราบสาเหตุ","ไม่โยก"],0,"Grade 2 ใช้ได้ถ้ารู้สาเหตุและพิจารณาจำนวนฟันที่แทน"],
+["prosth","Maximum interincisal opening (MIO) ต่ำกว่าเท่าใดถือว่าอ้าปากจำกัด (trismus)",["35 mm","45 mm","25 mm","50 mm"],0,"MIO ปกติ 40–60 mm; lateral/protrusive 8–12 mm"],
+["prosth","อ้าปากแล้วขากรรไกรเบี้ยวไปด้านหนึ่งและไม่กลับมาแนวกลางเมื่ออ้าสุด (deflection) สัมพันธ์กับ",["Disc displacement without reduction","Disc displacement with reduction","Myalgia","ปกติ"],0,"Deviation (กลับมากลาง) → muscular incoordination/DDwR; opening click → DDwR"],
+["prosth","Overjet และ overbite ปกติประมาณเท่าใด",["2–3 mm ทั้งคู่","0 mm","5–6 mm","8–10 mm"],0,"Deep bite > 3–4 mm (≥ 40%); open bite = 0"],
+["prosth","Facebow record บันทึกอะไร",["ตำแหน่งขากรรไกรบนสัมพันธ์กับ condyle (hinge axis)","ตำแหน่ง CR ของขากรรไกรล่าง","สีฟัน","Vertical dimension"],0,"ใช้ mount maxillary cast บน articulator"],
+["prosth","Diagnostic cast ที่ดีควรมีความหนาฐานเท่าใด",["15–16 mm (land 3–4 mm)","5 mm","25 mm","ไม่มีเกณฑ์"],0,"Pour ด้วย type III dental stone จาก alginate impression ไม่มี void"],
+["prosth","ข้อใดถูกเกี่ยวกับการเทียบสีฟัน",["เทียบตอนต้นนัด ดูแต่ละครั้งไม่เกิน 5 วินาที ระดับสายตาทันตแพทย์","เทียบตอนท้ายนัด","จ้องนานๆ ให้แน่ใจ","ให้ผู้ป่วยนอนราบ"],0,"ตาล้าและฟันแห้งระหว่างทำงานทำให้สีผิด"],
+["prosth","ขณะออกเสียง “S” ฟันหน้าบนล่างควรมีระยะห่างเท่าใด",["1–2 mm (closest speaking space) ไม่สัมผัสกัน","สัมผัสกัน","5 mm","10 mm"],0,"F/V: incisal edge ฟันบนแตะ vermilion ของริมฝีปากล่างเบาๆ"],
+["prosth","Palatal vault รูปใดดีที่สุดต่อ retention ของฟันปลอม",["U-shaped","V-shaped","Flat","ไม่มีผล"],0,"V-shaped retention น้อยกว่า; flat ไม่ดี"],
+["prosth","ผู้ป่วยส่วนใหญ่ (~90%) CR กับ MIP ตรงกันหรือไม่",["ไม่ตรงกัน","ตรงกัน","ตรงกันเฉพาะคนไร้ฟัน","ไม่สามารถตรวจได้"],0,"Centric occlusion = การสบฟันเมื่อ mandible อยู่ที่ CR อาจไม่ตรงกับ MIP"],
+["prosth","Complete mouth radiographic series ประกอบด้วย",["14 PA + 4 bitewings","18 PA","10 PA + 2 bitewings","Panoramic + 4 bitewings"],0,"สไลด์ prosth records"],
+// ---- DX & TMD ----
+["dx","Opening click ที่ TMJ เข้าได้กับข้อใด",["Disc displacement with reduction","Disc displacement without reduction with limited opening","Ankylosis","Myalgia"],0,"Disc กลับเข้าที่ขณะอ้าปาก → click"],
+["dx","การวินิจฉัย obstructive sleep apnea ที่เป็น gold standard",["Overnight polysomnography","Panoramic","CBCT airway","ซักประวัติกรน"],0,"หรือ home sleep apnea test ในรายไม่ซับซ้อน"],
+["dx","Acute trauma from occlusion มีลักษณะใด",["เกิดจากแรงสบผิดปกติแบบทันที เช่นวัสดุอุดสูง กัดของแข็ง → ปวด เสียว ฟันโยก","ค่อยเป็นค่อยไปจาก parafunction","เกิดจาก periodontium รับแรงได้ลดลง","ไม่มีอาการ"],0,"Chronic TFO พบบ่อยกว่า; primary vs secondary แบ่งตามแรงหรือ periodontium"],
+["dx","ข้อใดเป็น clinical sign ของ pathologic occlusion",["Fremitus","Linea alba","Fordyce granules","Stippling"],0,"อื่นๆ: hypermobility, crack/fracture, pathologic wear, abfraction, flaring/drifting, sensitive tooth"],
+["dx","Diagnostic sequence ขั้นใดมาก่อนการให้ provisional diagnosis",["Development of differential diagnosis","Final diagnosis","Treatment","Recall"],0,"Detect → history/exam → re-exam → classify → list → DDx → provisional → final"],
+["dx","“Dental caries” และ “attrition/abrasion/erosion/abfraction” ใช้เป็นคำวินิจฉัยเดี่ยวเมื่อใด",["เมื่อไม่มีอาการ","เมื่อมีอาการเสียว","เมื่อมี periapical lesion","ทุกกรณี"],0,"ถ้ามีอาการต้องให้ pulpal/periapical diagnosis"],
+// ---- TX PLAN ----
+["tx","ข้อใดจัดเป็น Phase I preventive therapy",["ให้ยาคลายกังวล (sedative) ก่อนรักษาในผู้ป่วยกลัวมาก","ส่งต่อแพทย์","Open & drain","ขูดหินปูน"],0,"Preventive: antibiotic premedication (congenital heart disease) และ sedative สำหรับ apprehensive patient"],
+["tx","ข้อใดไม่อยู่ใน management of priority problem",["ทำครอบฟัน (crown)","ถอนหรือ emergency endo (O&D) ฟันที่ pulp involved","อุดชั่วคราวฟันผุใกล้โพรงประสาท","ขูดรักษา painful periodontal condition"],0,"รวมถึง diagnosis & management ของ suspicious bony/mucosal lesion; crown อยู่ phase III"],
+["tx","แผนการรักษาชนิดใดใช้เมื่อการวินิจฉัยยังไม่ชัดเจน (controversy of diagnosis)",["Tentative treatment plan","Ideal treatment plan","Alternative treatment plan","Emergency plan"],0,"Alternative = ปรับจาก ideal ตามข้อจำกัดของหมอและผู้ป่วย"],
+["tx","ข้อใดไม่ใช่ปัจจัยใน evaluation & analyzing ก่อนวางแผน",["สีที่ผู้ป่วยชอบ","Risk factors","Patient’s expectation","Prognosis","Financial status"],0,"5 หัวข้อ: risk factors, expectation, prognosis, emergency Tx, financial"],
+["tx","Phase V (recall) กำหนดระยะเวลาอย่างไร",["ตามความต้องการของผู้ป่วยแต่ละราย","ทุก 6 เดือนเท่านั้น","ทุก 1 ปีเท่านั้น","ไม่ต้องนัด"],0,"Determine for each patient based on individual needs"]
+];
+NQ.forEach(q=>{q[6]="s"});
+const PAST_NQ=["ต้องการส่งเลือดเพาะเชื้อไวรัส","ในการตรวจหาเชื้อก่อโรค วิธีใดให้","อยากตรวจผู้ที่สงสัยติดเชื้อ","นิสิตออกพื้นที่โรคระบาด","IHC ย้อม SOX-10","ข้อใดผิดในการใช้ probe วัด PD","Interarch space ปกติ","Residual ridge ตาม Atwood","Kennedy Class II","Incisal display ของฟันหน้าบน"];
+NQ.forEach(q=>{if(PAST_NQ.some(p=>q[1].startsWith(p)))q[6]="p"});
+Q.push(...NQ);
+
 const L="ABCDE";
-let state={topic:"all",shuffle:false,wrongOnly:false,ans:{}};
+let state={topic:"all",src:"all",shuffle:false,wrongOnly:false,ans:{}};
+const ORDER=["lab","micro","o1","o2","teeth","oper","img","perio","histo","dx","prosth","tx"];
+const SRCN={all:"ทุกแหล่ง",p:"เฉพาะโพย",s:"เฉพาะจากสไลด์"};
+const inScope=i=>(state.topic==="all"||Q[i][0]===state.topic)&&(state.src==="all"||Q[i][6]===state.src);
 try{const s=JSON.parse(localStorage.getItem("eap-qbank")||"null");if(s&&s.ans)state=Object.assign(state,s)}catch(e){}
 const save=()=>{try{localStorage.setItem("eap-qbank",JSON.stringify(state))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let order=[],pos=0;
 const chips=document.getElementById("chips"),card=document.getElementById("card");
 function build(){
-  let ids=Q.map((_,i)=>i).filter(i=>state.topic==="all"||Q[i][0]===state.topic);
+  let ids=Q.map((_,i)=>i).filter(inScope).sort((x,y)=>ORDER.indexOf(Q[x][0])-ORDER.indexOf(Q[y][0])||x-y);
   if(state.wrongOnly)ids=ids.filter(i=>state.ans[i]!==undefined&&state.ans[i]!==Q[i][3]);
   if(state.shuffle){for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}}
   order=ids;pos=order.findIndex(i=>state.ans[i]===undefined);if(pos<0)pos=order.length?0:0;
   renderChips();render();
 }
 function renderChips(){
-  const keys=["all",...Object.keys(T)];
+  const keys=["all",...ORDER];
   chips.innerHTML=keys.map(k=>{const n=k==="all"?Q.length:Q.filter(q=>q[0]===k).length;const name=k==="all"?"ทั้งหมด":T[k].split(" · ")[0];return `<button class="chip" data-k="${k}" aria-pressed="${state.topic===k}">${esc(name)}<span class="n">${n}</span></button>`}).join("");
   document.getElementById("shuffle").textContent="สุ่มลำดับ: "+(state.shuffle?"เปิด":"ปิด");
   document.getElementById("shuffle").setAttribute("aria-pressed",state.shuffle);
   document.getElementById("wrongOnly").textContent=state.wrongOnly?"แสดงทุกข้อ":"ทบทวนข้อที่ผิด";
+  document.getElementById("srcBtn").textContent="แหล่ง: "+SRCN[state.src];
 }
 function stats(){
-  const ids=Q.map((_,i)=>i).filter(i=>state.topic==="all"||Q[i][0]===state.topic);
+  const ids=Q.map((_,i)=>i).filter(inScope);
   const done=ids.filter(i=>state.ans[i]!==undefined),ok=done.filter(i=>state.ans[i]===Q[i][3]);
   document.getElementById("sOk").textContent=ok.length;document.getElementById("sBad").textContent=done.length-ok.length;
   document.getElementById("sDone").textContent=done.length;document.getElementById("sAll").textContent=ids.length;
@@ -261,8 +390,8 @@ function render(){
     document.getElementById("review").onclick=()=>{state.wrongOnly=true;save();build()};
     return;
   }
-  const i=order[pos],[t,q,o,a,e,u]=Q[i],picked=state.ans[i],answered=picked!==undefined;
-  card.innerHTML=`<div class="meta"><span class="tag">${esc(T[t])}</span><span>ข้อ ${pos+1} / ${order.length}</span></div>
+  const i=order[pos],[t,q,o,a,e,u,src]=Q[i],picked=state.ans[i],answered=picked!==undefined;
+  card.innerHTML=`<div class="meta"><span><span class="tag">${esc(T[t])}</span> · <span class="src ${src}">${src==="p"?"ข้อสอบเก่า":"ฝึกจากสไลด์"}</span></span><span>ข้อ ${pos+1} / ${order.length}</span></div>
   <p class="q">${esc(q)}</p>
   <div class="opts">${o.map((x,k)=>{let c="";if(answered){if(k===a)c="ok";else if(k===picked)c="bad"}return `<button class="opt ${c}" data-k="${k}" ${answered?"disabled":""}><span class="bub">${L[k]}</span><span>${esc(x)}</span></button>`}).join("")}</div>
   <div class="exp ${answered?"show":""}"><b>${answered?(picked===a?"ถูกต้อง":"เฉลย "+L[a]):""}</b> — ${esc(e)}${u?'<span class="unsure">⚠ โพยเดิมไม่ชัด/รุ่นพี่ไม่แน่ใจ เช็กกับชีทอีกครั้ง</span>':""}</div>
@@ -272,6 +401,7 @@ function render(){
   document.getElementById("next").onclick=()=>{pos++;render();card.scrollIntoView({block:"nearest"})};
 }
 chips.addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;state.topic=b.dataset.k;state.wrongOnly=false;save();build()});
+document.getElementById("srcBtn").onclick=()=>{const k=["all","p","s"];state.src=k[(k.indexOf(state.src)+1)%3];state.wrongOnly=false;save();build()};
 document.getElementById("shuffle").onclick=()=>{state.shuffle=!state.shuffle;save();build()};
 document.getElementById("wrongOnly").onclick=()=>{state.wrongOnly=!state.wrongOnly;save();build()};
 document.getElementById("reset").onclick=()=>{state.ans={};state.wrongOnly=false;save();build()};
